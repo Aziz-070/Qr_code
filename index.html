@@ -1,0 +1,59 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qr-Code</title>
+    <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
+    
+    <div>
+        <h1>QR-Code Generators</h1>
+        <input type="text" id="text" placeholder="Enter your url">
+        <button onclick="generatorQRCode()">Click</button>
+        <div id="qrcode"></div>
+        <div>
+            <div>
+                <label>QR Code color:</label>
+                <input type="color" id="qrColor" value="#000000">
+            </div>
+            <div>
+                <label>QR Code bg -color:</label>
+                <input type="color" id="bgColor" value="#000000">
+            </div>
+        </div>
+    </div>
+   <script>
+     function generatorQRCode() {
+    const text = document.getElementById('text').value.trim();
+    const qrColor = document.getElementById('qrColor').value;
+    const bgColor = document.getElementById('bgColor').value;
+
+    if (!text) {
+        alert("Input bo‘sh");
+        return;
+    }
+
+    const qrContainer = document.getElementById('qrcode');
+    qrContainer.innerHTML = "";
+
+    new QRCode(qrContainer, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: qrColor,
+        colorLight: bgColor,
+        correctLevel: QRCode.CorrectLevel.H
+    });
+}
+
+document.getElementById('qrColor').addEventListener('input', generatorQRCode);
+document.getElementById('bgColor').addEventListener('input', generatorQRCode);
+
+   </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+ </body>
+ </html>
